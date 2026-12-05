@@ -1,0 +1,67 @@
+name: invoice-export-lab
+x-app: &app
+  build: .
+  image: invoice-export-lab:local
+  environment:
+    DB_HOST: mysql
+    DB_USER: lab
+    DB_PASSWORD: local-lab
+    DB_NAME: invoice_lab
+    REDIS_HOST: redis
+    EXPORT_DIRECTORY: /data/exports
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: local-root
+      MYSQL_DATABASE: invoice_lab
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: local-lab
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --host=127.0.0.1 --user=$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  seed:
+    <<: *app
+    command: ["node", "dist/seed.js"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - exports:/data/exports:ro
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+  worker:
+    <<: *app
+    command: ["node", "dist/worker.js"]
+    volumes:
+      - exports:/data/exports
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+volumes:
+  mysql-data:
+  redis-data:
+  exports:

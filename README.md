@@ -42,7 +42,53 @@ curl.exe -f -o invoices-queued.xlsx "http://127.0.0.1:3000$($status.downloadUrl)
 
 هر دو فایل باید ستون‌های شماره، تاریخ، نام خریدار و مبلغ را داشته باشند. فایل شرکت ۱ شامل ۱۰ هزار فاکتور و یک سطر عنوان است.
 
-## تست بار
+## تست بار با Locust
+
+این سناریو درخواست‌های فهرست و خروجی را با نرخ ثابت می‌فرستد. کند شدن پاسخ، نرخ تعیین‌شده برای درخواست‌های بعدی را کم نمی‌کند. پس از پایان موج، اسکریپت برای مشاهدهٔ وضعیت نهایی کارهای پذیرفته‌شده و پایان دانلودها صبر می‌کند. اسکریپت Node.js در بخش بعد همچنان قابل اجراست.
+
+در PowerShell و از ریشهٔ مخزن، وابستگی‌ها را با Python 3.12 نصب کنید.
+
+```powershell
+python -m pip install -r benchmarks/requirements.txt
+```
+
+برای مقایسه، سقف CPU و RAM در Docker Desktop، داده‌های سرویس MySQL، نرخ و مدت بار را در هر سه اجرا یکسان بگیرید. از این دستورها برای یک دور استفاده کنید. پیش از هر اجرای ثبت‌شده، یک بار دستور همان حالت را با گزینه‌های `--seconds 3 --exports-per-second 2 --lists-per-second 5` و نام خروجی جدا اجرا کنید تا سرویس‌ها گرم شوند.
+
+```powershell
+docker compose up -d --build --scale worker=0
+Invoke-RestMethod http://127.0.0.1:3000/health
+python benchmarks/locustfile.py --mode direct --workers 0 --output results/direct.json
+
+docker compose up -d --scale worker=1
+docker compose ps
+python benchmarks/locustfile.py --mode queued --workers 1 --output results/queued-1.json
+
+docker compose up -d --scale worker=2
+docker compose ps
+python benchmarks/locustfile.py --mode queued --workers 2 --output results/queued-2.json
+```
+
+گزینهٔ `--workers` تعداد Workerهای اجراشده را برای خواندن گزارش ثبت می‌کند. تعداد واقعی Worker را با Compose تعیین کنید. منتظر خاتمهٔ هر اجرا بمانید و برای تکرار آزمایش، فایل‌های خروجی جداگانه بدهید.
+
+| معیار | تعریف |
+|---|---|
+| `timings.list` | زمان دریافت فهرست‌های موفق |
+| `timings.accepted` | زمان پاسخ پذیرش درخواست صف‌دار |
+| `timings.queueWait` | فاصلهٔ ثبت کار تا شروع Worker |
+| `timings.ready` | فاصلهٔ ثبت کار تا پایان موفق Worker |
+| `timings.delivery` | زمان کل از شروع درخواست تا دریافت فایل XLSX، شامل انتظار و دورهٔ پایش در حالت صف‌دار |
+| `worker.drainAfterWaveMs` | فاصلهٔ پایان موج تا زمان پایان آخرین کار همان موج، با حداقل صفر. در حالت مستقیم یا اگر وضعیت نهایی همهٔ کارها احراز نشود، مقدار `null` است. برای این معیار ساعت اجراکنندهٔ Locust و سرویس‌ها باید همگام باشد. |
+| `worker.completed`, `worker.failed`, `worker.unresolved` | تعداد کارهای موفق، ناموفق و تعیین‌تکلیف‌نشدهٔ Worker میان کارهای پذیرفته‌شده |
+| `flows.export.successful` | تعداد دانلودهایی که کامل دریافت شدند و نوع محتوا و امضای ZIP مورد انتظار XLSX را داشتند |
+| `flows.list.errorRate`, `flows.export.errorRate` | نسبت عملیات ناموفق به کل تلاش‌ها، جداگانه برای فهرست و خروجی |
+| `http` | آمار Locust به تفکیک مسیر عملیاتی، شامل فراخوانی‌های پایش وضعیت و دانلود |
+| `dispatchLag` | فاصلهٔ شروع واقعی هر عملیات از زمان تعیین‌شده برای آن |
+
+برای هر حالت پیش‌فرض ۳۰۰ درخواست فهرست و ۷۵ درخواست خروجی در موجی به طول ۱۵ ثانیه زمان‌بندی می‌شود. در حالت صف‌دار، وضعیت هر کار با فاصلهٔ ۲۵۰ میلی‌ثانیه میان تلاش‌ها خوانده می‌شود. مشاهدهٔ وضعیت Worker می‌تواند تا پس از مهلت تحویل فایل ادامه یابد. به این ترتیب، کار تکمیل‌شدهٔ Worker حتی وقتی تحویل کاربر از مهلت گذشته باشد قابل شمارش است.
+
+[نتایج ثبت‌شده و نمودار](benchmarks/results/README.md)
+
+## تست بار با Node.js
 
 از همان پوشه در PowerShell اجرا کنید. ترتیب پارامترها حالت، تعداد خروجی در ثانیه، تعداد درخواست فهرست در ثانیه و مدت ارسال بار به ثانیه است.
 

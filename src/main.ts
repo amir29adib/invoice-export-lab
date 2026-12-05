@@ -69,16 +69,19 @@ class InvoiceController {
 
   @Get('invoice-exports/:jobId')
   async status(@Param('jobId', ParseUUIDPipe) jobId: string) {
+    const state = await this.resources.queue.getJobState(jobId);
     const job = await this.resources.queue.getJob(jobId);
     if (!job) throw new NotFoundException('Export job not found');
 
-    const state = await job.getState();
+    // Load timestamps after the state so a newly completed job includes its finish time.
+    const finishedAt = state === 'completed' || state === 'failed' ? job.finishedOn ?? null : null;
     return {
       jobId,
       state,
+      finishedAt,
       queueWaitMs: job.processedOn === undefined ? null : job.processedOn - job.timestamp,
-      readyMs: state === 'completed' && job.finishedOn !== undefined
-        ? job.finishedOn - job.timestamp
+      readyMs: state === 'completed' && finishedAt !== null
+        ? finishedAt - job.timestamp
         : null,
       downloadUrl: state === 'completed' ? `/invoice-exports/${jobId}/file` : null,
     };

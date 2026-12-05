@@ -1,0 +1,860 @@
+{
+  "dataset": {
+    "synthetic": true,
+    "companies": 20,
+    "invoicesPerCompany": 10000,
+    "totalInvoices": 200000
+  },
+  "runtime": {
+    "platform": "Debian 13 x86-64, native processes",
+    "cpuModel": "AMD EPYC 9V74",
+    "node": "v24.22.3",
+    "mysql": "8.4.13",
+    "redis": "7.4.2",
+    "python": "3.12.16",
+    "mysqlInnoDbBufferPoolMiB": 128,
+    "redisAppendOnly": true
+  },
+  "resourceLimits": {
+    "serviceCpuAffinity": [
+      5,
+      6
+    ],
+    "loadGeneratorCpuAffinity": [
+      7
+    ],
+    "sandboxMemoryGiB": 8,
+    "nodeOldSpaceMiBPerProcess": 3072,
+    "serviceRssSamplingMs": 250
+  },
+  "warmup": {
+    "seconds": 3,
+    "exportsPerSecond": 2,
+    "listsPerSecond": 5,
+    "beforeEveryTrial": true
+  },
+  "runs": [
+    {
+      "recordedAt": "2026-12-05T09:16:31.215408+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "direct",
+        "workers": 0,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": null,
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 1113.72,
+          "p95Ms": 7494.62
+        },
+        "accepted": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "queueWait": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "ready": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 18758.89,
+          "p95Ms": 22496.74
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.93,
+        "p95Ms": 1.85
+      },
+      "http": {
+        "GET Direct XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 22000
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 7500
+        }
+      },
+      "trial": 1,
+      "peakServiceRssMiB": 2279.4
+    },
+    {
+      "recordedAt": "2026-12-05T09:16:59.157410+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "queued",
+        "workers": 1,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": {
+        "accepted": 75,
+        "completed": 75,
+        "failed": 0,
+        "unresolved": 0,
+        "drainAfterWaveMs": 8105.93
+      },
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 3.12,
+          "p95Ms": 14.26
+        },
+        "accepted": {
+          "count": 75,
+          "p50Ms": 3.83,
+          "p95Ms": 23.17
+        },
+        "queueWait": {
+          "count": 75,
+          "p50Ms": 4668,
+          "p95Ms": 7884
+        },
+        "ready": {
+          "count": 75,
+          "p50Ms": 4948,
+          "p95Ms": 8175
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 5075.39,
+          "p95Ms": 8380.07
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.86,
+        "p95Ms": 2.01
+      },
+      "http": {
+        "POST Accept export": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 23
+        },
+        "GET Download queued XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 10
+        },
+        "GET Job status": {
+          "requests": 1525,
+          "failures": 0,
+          "p95Ms": 11
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 20
+        }
+      },
+      "trial": 1,
+      "peakServiceRssMiB": 1068.2,
+      "redisCrosscheck": {
+        "completed": 75,
+        "failed": 0
+      }
+    },
+    {
+      "recordedAt": "2026-12-05T09:17:20.397041+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "queued",
+        "workers": 2,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": {
+        "accepted": 75,
+        "completed": 75,
+        "failed": 0,
+        "unresolved": 0,
+        "drainAfterWaveMs": 1011.29
+      },
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 4.78,
+          "p95Ms": 16.4
+        },
+        "accepted": {
+          "count": 75,
+          "p50Ms": 5.26,
+          "p95Ms": 19.01
+        },
+        "queueWait": {
+          "count": 75,
+          "p50Ms": 838,
+          "p95Ms": 998
+        },
+        "ready": {
+          "count": 75,
+          "p50Ms": 1241,
+          "p95Ms": 1398
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 1304.62,
+          "p95Ms": 1556.3
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.91,
+        "p95Ms": 1.75
+      },
+      "http": {
+        "POST Accept export": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 19
+        },
+        "GET Download queued XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 20
+        },
+        "GET Job status": {
+          "requests": 456,
+          "failures": 0,
+          "p95Ms": 14
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 17
+        }
+      },
+      "trial": 1,
+      "peakServiceRssMiB": 1474.1,
+      "redisCrosscheck": {
+        "completed": 75,
+        "failed": 0
+      }
+    },
+    {
+      "recordedAt": "2026-12-05T09:17:47.487397+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "queued",
+        "workers": 1,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": {
+        "accepted": 75,
+        "completed": 75,
+        "failed": 0,
+        "unresolved": 0,
+        "drainAfterWaveMs": 7181.22
+      },
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 2.99,
+          "p95Ms": 12.29
+        },
+        "accepted": {
+          "count": 75,
+          "p50Ms": 3.46,
+          "p95Ms": 9.57
+        },
+        "queueWait": {
+          "count": 75,
+          "p50Ms": 3742,
+          "p95Ms": 6888
+        },
+        "ready": {
+          "count": 75,
+          "p50Ms": 4032,
+          "p95Ms": 7197
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 4081.23,
+          "p95Ms": 7347.66
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.9,
+        "p95Ms": 1.81
+      },
+      "http": {
+        "POST Accept export": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 10
+        },
+        "GET Download queued XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 11
+        },
+        "GET Job status": {
+          "requests": 1301,
+          "failures": 0,
+          "p95Ms": 8
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 12
+        }
+      },
+      "trial": 2,
+      "peakServiceRssMiB": 1065.0,
+      "redisCrosscheck": {
+        "completed": 75,
+        "failed": 0
+      }
+    },
+    {
+      "recordedAt": "2026-12-05T09:18:07.409581+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "queued",
+        "workers": 2,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": {
+        "accepted": 75,
+        "completed": 75,
+        "failed": 0,
+        "unresolved": 0,
+        "drainAfterWaveMs": 128.74
+      },
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 4.35,
+          "p95Ms": 12.7
+        },
+        "accepted": {
+          "count": 75,
+          "p50Ms": 4.64,
+          "p95Ms": 12.68
+        },
+        "queueWait": {
+          "count": 75,
+          "p50Ms": 3,
+          "p95Ms": 240
+        },
+        "ready": {
+          "count": 75,
+          "p50Ms": 395,
+          "p95Ms": 644
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 528.79,
+          "p95Ms": 795.53
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.91,
+        "p95Ms": 1.8
+      },
+      "http": {
+        "POST Accept export": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 13
+        },
+        "GET Download queued XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 18
+        },
+        "GET Job status": {
+          "requests": 241,
+          "failures": 0,
+          "p95Ms": 14
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 13
+        }
+      },
+      "trial": 2,
+      "peakServiceRssMiB": 1465.2,
+      "redisCrosscheck": {
+        "completed": 75,
+        "failed": 0
+      }
+    },
+    {
+      "recordedAt": "2026-12-05T09:18:37.897720+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "direct",
+        "workers": 0,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": null,
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 747.68,
+          "p95Ms": 7420.79
+        },
+        "accepted": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "queueWait": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "ready": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 17240.29,
+          "p95Ms": 20600.7
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.94,
+        "p95Ms": 1.81
+      },
+      "http": {
+        "GET Direct XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 21000
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 7400
+        }
+      },
+      "trial": 2,
+      "peakServiceRssMiB": 2231.4
+    },
+    {
+      "recordedAt": "2026-12-05T09:18:59.472640+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "queued",
+        "workers": 2,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": {
+        "accepted": 75,
+        "completed": 75,
+        "failed": 0,
+        "unresolved": 0,
+        "drainAfterWaveMs": 683.57
+      },
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 4.36,
+          "p95Ms": 25.76
+        },
+        "accepted": {
+          "count": 75,
+          "p50Ms": 5.96,
+          "p95Ms": 27.97
+        },
+        "queueWait": {
+          "count": 75,
+          "p50Ms": 523,
+          "p95Ms": 795
+        },
+        "ready": {
+          "count": 75,
+          "p50Ms": 924,
+          "p95Ms": 1191
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 1036.99,
+          "p95Ms": 1398.14
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 1.0,
+        "p95Ms": 4.0
+      },
+      "http": {
+        "POST Accept export": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 27
+        },
+        "GET Download queued XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 13
+        },
+        "GET Job status": {
+          "requests": 372,
+          "failures": 0,
+          "p95Ms": 19
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 26
+        }
+      },
+      "trial": 3,
+      "peakServiceRssMiB": 1506.7,
+      "redisCrosscheck": {
+        "completed": 75,
+        "failed": 0
+      }
+    },
+    {
+      "recordedAt": "2026-12-05T09:19:31.101819+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "direct",
+        "workers": 0,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": null,
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 842.29,
+          "p95Ms": 7522.81
+        },
+        "accepted": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "queueWait": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "ready": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 18838.65,
+          "p95Ms": 21729.03
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.98,
+        "p95Ms": 1.8
+      },
+      "http": {
+        "GET Direct XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 22000
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 7500
+        }
+      },
+      "trial": 3,
+      "peakServiceRssMiB": 2339.2
+    },
+    {
+      "recordedAt": "2026-12-05T09:19:57.451263+00:00",
+      "locustVersion": "2.47.0",
+      "config": {
+        "mode": "queued",
+        "workers": 1,
+        "seconds": 15,
+        "exportsPerSecond": 5,
+        "listsPerSecond": 20,
+        "pollMs": 250,
+        "clientTimeoutSeconds": 180,
+        "drainTimeoutSeconds": 240,
+        "companies": 20
+      },
+      "flows": {
+        "list": {
+          "attempted": 300,
+          "successful": 300,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        },
+        "export": {
+          "attempted": 75,
+          "successful": 75,
+          "failed": 0,
+          "errorRate": 0.0,
+          "errors": {}
+        }
+      },
+      "worker": {
+        "accepted": 75,
+        "completed": 75,
+        "failed": 0,
+        "unresolved": 0,
+        "drainAfterWaveMs": 6276.54
+      },
+      "timings": {
+        "list": {
+          "count": 300,
+          "p50Ms": 2.84,
+          "p95Ms": 9.08
+        },
+        "accepted": {
+          "count": 75,
+          "p50Ms": 3.2,
+          "p95Ms": 8.5
+        },
+        "queueWait": {
+          "count": 75,
+          "p50Ms": 3244,
+          "p95Ms": 6035
+        },
+        "ready": {
+          "count": 75,
+          "p50Ms": 3507,
+          "p95Ms": 6316
+        },
+        "delivery": {
+          "count": 75,
+          "p50Ms": 3570.49,
+          "p95Ms": 6387.99
+        }
+      },
+      "dispatchLag": {
+        "count": 375,
+        "p50Ms": 0.85,
+        "p95Ms": 1.77
+      },
+      "http": {
+        "POST Accept export": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 8
+        },
+        "GET Download queued XLSX": {
+          "requests": 75,
+          "failures": 0,
+          "p95Ms": 13
+        },
+        "GET Job status": {
+          "requests": 1147,
+          "failures": 0,
+          "p95Ms": 9
+        },
+        "GET List invoices": {
+          "requests": 300,
+          "failures": 0,
+          "p95Ms": 9
+        }
+      },
+      "trial": 3,
+      "peakServiceRssMiB": 1065.7,
+      "redisCrosscheck": {
+        "completed": 75,
+        "failed": 0
+      }
+    }
+  ]
+}
